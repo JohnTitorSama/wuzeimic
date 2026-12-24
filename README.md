@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.0-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.1-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
   </a>
   <a href="https://johntitorsama.github.io/wuzeimic/">
     <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
@@ -47,9 +47,16 @@
 
 ---
 
+### 更新日志
+
+- **v3.1**（最新）：新增原唱占比无级滑块（`0%~100%` +「原唱 / 轻导唱 / 纯伴奏」双行播放栏）、60fps 精准 KTV 音准横条与实时 `C~SSS` 评级及高低半音提示、一键混录保存立体声 `.m4a` 演唱作品与「作品」试听导出页；优化紧凑布局与悬浮评分视觉。
+- **v3.0**：首个公开版本，支持四合一曲库、最多 4 支麦低延迟跨声卡混音、Apple GPU 加速 AI 伴奏分离、自带浏览器免登录直唱与双形态置顶悬浮工具栏、手机扫码点歌与壁纸自动配色。
+
+---
+
 ### 安装与首次打开说明
 
-1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `乌贼麦-3.0-macOS-arm64.dmg`。
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `乌贼麦-3.1-macOS-arm64.dmg`。
 2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次打开说明**：免费分发版未经付费 Apple 公证，首次打开若出现“Apple 无法验证”或“已损坏”提示，按以下任一方式放行一次即可永久正常使用：
    - **方法 A（推荐，终端一行命令）**：
