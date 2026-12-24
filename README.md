@@ -1,0 +1,62 @@
+<p align="center">
+  <img src="docs/logo.png" width="128" height="128" alt="乌贼麦 Logo" />
+</p>
+
+<h1 align="center">乌贼麦 · WuzeiMic</h1>
+
+<p align="center">
+  <strong>专为 Apple Silicon Mac 打造的低延迟、全能家庭 KTV 控制台</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.0-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+  </a>
+  <a href="https://johntitorsama.github.io/wuzeimic/">
+    <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
+  </a>
+  <img src="https://img.shields.io/badge/macOS-13.0%2B_Apple_Silicon-1e2538?style=for-the-badge" alt="macOS 13+" />
+</p>
+
+---
+
+**乌贼麦** 是一款专为 Apple Silicon Mac 打造的轻量原生家庭 KTV 软件，一站式解决「**找伴奏难、声卡耳返延迟高、不能多麦合唱、浏览器切窗麻烦**」四大痛点。
+
+### 核心特性
+
+- **四合一全能曲库**：
+  - **B站 KTV 高速直连**：内置双流并行下载与原生无损 MP4 封装，几秒缓存开唱；
+  - **YouTube 高清 MV 缓存**：支持高清画面无损封装与自动重试；
+  - **复制链接直接加载**：直接粘贴 B站链接、`b23.tv` 分享短链、BV 号、YouTube / `youtu.be` / Shorts 或整段分享文案即可解析开唱；
+  - **本地 / NAS & 自建音乐服**：自动发现本机音乐库与外接 NAS，智能配对同目录原唱与伴奏，支持 **Navidrome / Subsonic / Jellyfin** 音乐服。
+- **多麦克风低延迟跨声卡 KTV 调音台**：
+  - 支持 **最多 4 支麦克风同时合唱**（同声卡多通道如 `Audient iD14 In 1 + In 2`，或混插不同 USB 麦）；
+  - **跨设备低延迟监听**：例如 `Audient iD14` 进麦 → `Topping DX5 II` 音响/耳机输出；
+  - 每支麦独立增益、音量、静音、实时电平表与人声压缩，共享 KTV 混响、回声与防削波限幅器。
+- **自带浏览器免登录直唱 + 双形态置顶悬浮工具栏**：
+  - 直接用电脑自带的 Chrome / Safari 播 YouTube / B站 / QQ 音乐 / 网易云；
+  - 乌贼麦一键缩小为 **右侧竖条工具栏** 或 **底部横条工具栏**，窗口置顶不遮视频画面。
+- **Apple GPU 加速 AI 伴奏分离 + 自动逐字歌词 + 实时升降调**：
+  - 支持本地 AI 双轨分离（带实时进度条）与 3 秒离线快速消人声；
+  - 播放栏显眼 **「原唱 | 伴奏」** 切换、**-6 ~ +6 半音实时升降调**、**「字幕 开 / 关」（`⌘L`）** 一键切换；
+  - 自动检索逐字/逐行同步歌词，支持多版本切换与对时微调。
+- **手机扫码点歌 + 自定义壁纸自动配色**：局域网手机扫码点歌控台；支持导入任意自定义背景壁纸并随图自动提取和谐主题配色。
+
+---
+
+### 安装与首次打开说明
+
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `乌贼麦-3.0-macOS-arm64.dmg`。
+2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
+3. **首次打开说明**：免费分发版未经付费 Apple 公证，首次打开若出现“Apple 无法验证”或“已损坏”提示，按以下任一方式放行一次即可永久正常使用：
+   - **方法 A（推荐，终端一行命令）**：
+     ```bash
+     xattr -cr /Applications/乌贼麦.app
+     ```
+   - **方法 B（图形界面）**：打开 **系统设置 → 隐私与安全性**，滑到底部点击 **「仍要打开」**。
+
+---
+
+### 免责声明
+
+本软件仅供个人学习、声卡测试与家庭娱乐使用，不内置、不托管、不分发任何受版权保护的音视频内容。用户应对自己导入、播放或处理的音视频文件拥有合法使用权，并遵守相关平台服务条款与当地法律法规。

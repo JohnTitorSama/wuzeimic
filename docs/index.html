@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>乌贼麦 · WuzeiMic — Mac 家庭全能 KTV 控制台</title>
+  <meta name="description" content="专为 Apple Silicon Mac 打造的低延迟多麦家庭 KTV 软件：聚合曲库、跨声卡多麦混音、Apple GPU AI 伴奏分离、悬浮工具栏联动自带浏览器、自定义壁纸自动配色。" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #090c18;
+      --card: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.09);
+      --green: #45f256;
+      --pink: #ff2480;
+      --text: #f3f6ff;
+      --muted: #9aa4be;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(255, 36, 128, 0.18), transparent 65%),
+        radial-gradient(820px 500px at 85% 5%, rgba(69, 242, 86, 0.14), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: 0.5px; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    nav { display: flex; gap: 22px; align-items: center; font-size: 14px; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      text-align: center;
+      padding: 64px 0 56px;
+    }
+    .hero-logo {
+      width: 118px; height: 118px;
+      border-radius: 26px;
+      box-shadow: 0 20px 60px rgba(255, 36, 128, 0.25), 0 0 40px rgba(69, 242, 86, 0.18);
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(69, 242, 86, 0.12);
+      border: 1px solid rgba(69, 242, 86, 0.28);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .grad {
+      background: linear-gradient(95deg, var(--green), #8affc8 45%, var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 34px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-size: 15.5px; font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), #2ad97a);
+      color: #071019;
+      box-shadow: 0 10px 30px rgba(69, 242, 86, 0.28);
+    }
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .meta-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+    section { padding: 48px 0; }
+    .sec-title {
+      font-size: 28px; margin: 0 0 10px; text-align: center;
+    }
+    .sec-sub {
+      text-align: center; color: var(--muted); margin: 0 auto 36px; max-width: 600px; font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .tag-g { background: rgba(69, 242, 86, 0.14); color: var(--green); }
+    .tag-p { background: rgba(255, 36, 128, 0.16); color: #ff62a5; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    .install-box {
+      background: linear-gradient(145deg, rgba(69, 242, 86, 0.06), rgba(255, 36, 128, 0.06));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 30px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .steps { display: grid; gap: 16px; margin-top: 16px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .num {
+      flex: 0 0 28px; height: 28px; border-radius: 50%;
+      background: var(--pink); color: #fff; font-weight: 800; font-size: 13px;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .cmd-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      color: var(--green);
+      overflow-x: auto;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 0; border-radius: 7px;
+      padding: 5px 11px; font-size: 12px; font-weight: 700;
+      background: var(--green); color: #071019; cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--green); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="logo.png" alt="乌贼麦" />
+        <span>乌贼麦 · WuzeiMic</span>
+      </div>
+      <nav>
+        <a href="#features">核心功能</a>
+        <a href="#install">安装说明</a>
+        <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest" target="_blank" rel="noopener">下载发布页</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img class="hero-logo" src="logo.png" alt="乌贼麦 App Icon" />
+      <div><span class="pill">v3.0 免费下载 · macOS 13+ Apple Silicon</span></div>
+      <h1>把你的 Mac 变成<br /><span class="grad">专业级家庭 KTV 控制台</span></h1>
+      <p class="subtitle">
+        原生 Swift + CoreAudio C 引擎打造。支持多支麦克风低延迟跨声卡合唱、B站/YouTube 高速缓存与链接导入、Apple GPU 加速 AI 伴奏分离、自动逐字歌词、实时升降调，以及联动 Chrome/Safari 的置顶悬浮调音栏。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
+          ⬇ 下载乌贼麦 v3.0 (.dmg)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/JohnTitorSama/wuzeimic/releases" target="_blank" rel="noopener">
+          历史版本与更新日志 →
+        </a>
+      </div>
+      <div class="meta-note">免费使用 · 仅 ~3 MB 轻量原生应用 · 支持 M1 / M2 / M3 / M4 Mac</div>
+    </section>
+
+    <section id="features">
+      <h2 class="sec-title">为什么选择乌贼麦？</h2>
+      <p class="sec-sub">从找伴奏、调声卡到双人合唱，把家庭 K 歌的所有麻烦一次解决</p>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag tag-g">核心音频引擎</span>
+          <h3>最多 4 支麦低延迟合唱</h3>
+          <p>纯 C 语言 CoreAudio 实时混音引擎，支持同声卡多路（如 iD14 In 1+2）与跨设备混插（如 iD14 进麦 → DX5 II 音响出），每支麦独立增益、音量、静音、压缩器与实时电平表。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-p">全能曲库聚合</span>
+          <h3>全网搜歌 + 粘贴链接即唱</h3>
+          <p>聚合 B站 KTV（DASH 高速双流原生封装）、YouTube（免 ffmpeg 无损合成 MP4）、Navidrome/Subsonic/Jellyfin 自建服与本地/NAS 曲库，支持直接粘贴 b23.tv / BV号 / YouTube 链接加载。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-g">浏览器联动</span>
+          <h3>置顶悬浮工具栏 · 免登录直唱</h3>
+          <p>直接用电脑自带的 Chrome / Safari 唱 YouTube、B站、QQ 音乐或网易云，乌贼麦一键缩小为「右侧竖条」或「底部横条」置顶悬浮调音栏，不遮挡视频画面。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-p">AI & 专业播控</span>
+          <h3>Apple GPU AI 伴奏 + 实时升降调</h3>
+          <p>内置 Metal GPU（MPS）加速 HTDemucs 双轨分离并带实时进度条，也支持 3 秒离线快速消人声；播放栏显眼「原唱 | 伴奏」切换、-6~+6 半音实时变调、一键「字幕 开/关」。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-g">智能歌词</span>
+          <h3>自动匹配逐字 / 逐行同步歌词</h3>
+          <p>自动清洗 KTV 标题噪音词，并行检索 LRCLIB 与网易云逐字 YRC/LRC 同步歌词，支持多版本候选一键切换与 ±0.2s 快捷对时。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-p">个性化 & 遥控</span>
+          <h3>手机扫码点歌 + 壁纸自动配色</h3>
+          <p>局域网手机扫码即可搜索本地与全网曲库点歌、切歌和升降调；支持导入任意自定义背景壁纸，自动提取画面色彩生成和谐界面配色，也可手动调色。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="sec-title">30 秒快速安装</h2>
+      <p class="sec-sub">免费分发版本未经付费 Apple 公证，首次打开只需放行一次</p>
+      <div class="install-box">
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <strong>下载并拖入应用程序</strong><br />
+              从 <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest" style="color:var(--green);text-decoration:underline">GitHub Releases</a> 下载 <code>乌贼麦-3.0-macOS-arm64.dmg</code>，双击后把「乌贼麦.app」拖进 <code>Applications</code> 文件夹。
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <strong>首次打开解除系统下载拦截（二选一）</strong><br />
+              若 macOS 提示“无法验证开发者”或“已损坏”，打开「终端」粘贴运行下面这一行即可永久正常打开（或在「系统设置 → 隐私与安全性」底部点击「仍要打开」）：
+              <div class="cmd-box">
+                <code id="cmd">xattr -cr /Applications/乌贼麦.app</code>
+                <button class="copy-btn" onclick="copyCmd(this)">复制命令</button>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <strong>选择声卡开麦即唱</strong><br />
+              在右侧调音台选好你的麦克风输入和音响/耳机输出，点「开启麦克风人声」并允许麦克风权限，即可开启家庭 KTV！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>乌贼麦 · WuzeiMic — 免费 Mac 家庭 KTV 工具 · <a href="https://github.com/JohnTitorSama/wuzeimic/releases" target="_blank" rel="noopener">Releases</a></p>
+      <p>免责声明：本软件仅供个人学习、声卡测试与家庭娱乐使用，请确保对所播放或处理的音视频文件拥有合法使用权。</p>
+    </footer>
+  </div>
+  <script>
+    function copyCmd(btn) {
+      navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(() => {
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => btn.textContent = '复制命令', 1800);
+      });
+    }
+  </script>
+</body>
+</html>
