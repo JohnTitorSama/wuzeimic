@@ -192,14 +192,14 @@
 
     <section class="hero">
       <img class="hero-logo" src="logo.png" alt="乌贼麦 App Icon" />
-      <div><span class="pill">v3.1 免费下载 · macOS 13+ Apple Silicon</span></div>
+      <div><span class="pill">v3.2 免费下载 · macOS 13+ Apple Silicon</span></div>
       <h1>把你的 Mac 变成<br /><span class="grad">专业级家庭 KTV 控制台</span></h1>
       <p class="subtitle">
-        原生 Swift + CoreAudio C 引擎打造。支持多支麦克风低延迟跨声卡合唱、B站/YouTube 高速缓存与链接导入、Apple GPU 加速 AI 伴奏分离、自动逐字歌词、实时升降调，以及联动 Chrome/Safari 的置顶悬浮调音栏。
+        原生 Swift + CoreAudio C 引擎打造。支持多支麦克风低延迟跨声卡合唱、B站高速优选镜像/YouTube 缓存与链接导入、NAS 媒体与 AI 伴奏一键迁移、DAM 级六维音准评分、沉浸式真全屏与置顶悬浮调音栏。
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-          ⬇ 下载乌贼麦 v3.1 (.dmg)
+          ⬇ 下载乌贼麦 v3.2 (.dmg)
         </a>
         <a class="btn btn-secondary" href="https://github.com/JohnTitorSama/wuzeimic/releases" target="_blank" rel="noopener">
           历史版本与更新日志 →
@@ -218,9 +218,9 @@
           <p>纯 C 语言 CoreAudio 实时混音引擎，支持同声卡多路（如 iD14 In 1+2）与跨设备混插（如 iD14 进麦 → DX5 II 音响出），每支麦独立增益、音量、静音、压缩器与实时电平表。</p>
         </div>
         <div class="card">
-          <span class="card-tag tag-p">全能曲库聚合</span>
-          <h3>全网搜歌 + 粘贴链接即唱</h3>
-          <p>聚合 B站 KTV（DASH 高速双流原生封装）、YouTube（免 ffmpeg 无损合成 MP4）、Navidrome/Subsonic/Jellyfin 自建服与本地/NAS 曲库，支持直接粘贴 b23.tv / BV号 / YouTube 链接加载。</p>
+          <span class="card-tag tag-p">全能曲库 & NAS 迁移</span>
+          <h3>全网高速缓存 + NAS 一键迁移</h3>
+          <p>B站高速 UpOS 镜像优选 + 限速自动断点续传切换、YouTube 免 ffmpeg 合成 MP4、粘贴链接直载；支持配置 SMB/NAS 存储并将本机视频与 AI 伴奏一键无损迁移至 NAS 释放磁盘空间。</p>
         </div>
         <div class="card">
           <span class="card-tag tag-g">浏览器联动</span>
@@ -233,14 +233,14 @@
           <p>内置 Apple GPU 加速 AI 双轨分离（带实时进度条），支持「原唱 / 轻导唱 / 纯伴奏」一键切换与 0%~100% 原唱音量占比自由拖动，外加 -6~+6 半音实时变调与一键「字幕 开/关」。</p>
         </div>
         <div class="card">
-          <span class="card-tag tag-g">实时评分 & 作品保存</span>
-          <h3>60fps KTV 音准评分 + 作品混录</h3>
-          <p>基于 AI 原唱轨自动生成 60fps 滚动音高横条，实时显示 SSS~C 评级与高低半音提示，唱准自动点亮横条；一键「录音」自动把混响人声与伴奏混录为高质量 .m4a 作品随时试听与导出。</p>
+          <span class="card-tag tag-g">DAM 级六维评分 & 录歌</span>
+          <h3>FFT-MPM 六维评分 + 作品混录</h3>
+          <p>FFT 加速 MPM 识别 + 音响串音自适应过滤，60fps 逐段点亮横条与实时高低半音/节拍提示，曲末 DTW 对齐输出音准/节奏/稳定度/长音/颤音/表现力六维评级；一键混录 .m4a 作品。</p>
         </div>
         <div class="card">
-          <span class="card-tag tag-p">个性化 & 遥控</span>
-          <h3>手机扫码点歌 + 壁纸自动配色</h3>
-          <p>局域网手机扫码即可搜索本地与全网曲库点歌、切歌和升降调；支持导入任意自定义背景壁纸，自动提取画面色彩生成和谐界面配色，也可手动调色。</p>
+          <span class="card-tag tag-p">沉浸全屏 & 遥控配色</span>
+          <h3>真全屏演唱 + 手机点歌 + 壁纸配色</h3>
+          <p>真全屏模式 100% 铺满视频画面，鼠标移动浮现毛玻璃工具栏、静止自动隐藏；支持局域网手机扫码点歌切歌，导入自定义壁纸自动提取和谐主题配色。</p>
         </div>
       </div>
     </section>
@@ -254,7 +254,7 @@
             <div class="num">1</div>
             <div>
               <strong>下载并拖入应用程序</strong><br />
-              从 <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest" style="color:var(--green);text-decoration:underline">GitHub Releases</a> 下载 <code>乌贼麦-3.1-macOS-arm64.dmg</code>，双击后把「乌贼麦.app」拖进 <code>Applications</code> 文件夹。
+              从 <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest" style="color:var(--green);text-decoration:underline">GitHub Releases</a> 下载 <code>乌贼麦-3.2-macOS-arm64.dmg</code>，双击后把「乌贼麦.app」拖进 <code>Applications</code> 文件夹。
             </div>
           </div>
           <div class="step">
