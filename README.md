@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.5-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.5.1-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
   </a>
   <a href="https://johntitorsama.github.io/wuzeimic/">
     <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
@@ -53,7 +53,11 @@
 
 ### 更新日志
 
-- **v3.5**（最新）：
+- **v3.5.1**（最新 · BUG FIX）：
+  - **修复窄窗口排版错位与右侧调音台遮挡**：播控条与曲库筛选栏引入 `ViewThatFits` 自适应响应式布局并锁定窗口最小尺寸，窄窗下视频舞台、播控台与曲库列表严格对齐，标签不再竖排折行，右侧调音台完整显示无裁切；
+  - **修复系统绿钮全屏顶部棕色空条**：移除空 `NSToolbar`，系统全屏时彻底消除顶部棕色空带并自动收齐顶栏边距；
+  - **声卡控制面板通用自适应**：清除硬编码的 Audient iD14 文案，默认提供 macOS 通用「音频 MIDI 设置」，并按实际连接的硬件动态识别显示对应品牌控制面板。
+- **v3.5**：
   - **Apple HIG 全界面深度视觉重构**：按 macOS Human Interface Guidelines 全面打磨全套界面——采用 Apple Music 同款一体化无割裂顶栏（红黄绿窗口按钮融入 52pt 顶栏）、原生 macOS 菜单栏快捷键（`演唱` / `视图` / `⌘,` 设置）、毛玻璃一体化播控控制台与克制分段胶囊、右侧磨砂 KTV 调音台检视器、曲库/点歌台悬停行高亮、以及 4 页式 macOS 原生「设置」窗口（常规 / AI 引擎 / 本地加速 / 全库批处理）；
   - **外语与粤语歌曲精准校词升级**：新增 AI 还原外语官方原名与歌手（解决中文搬运标题如“加州旅馆”搜不到原版英文词的问题）、Whisper 听写自动语种识别（`lang="auto"`）、英文词边界安全断行（绝不在单词中间截断）与 Vision 硬字幕中文优先保护；
   - **全量安全检查**：安装包严格不含任何云端 AI API Key，全部密钥均由用户本机自行配置。
@@ -71,7 +75,7 @@
 
 ### 安装与首次打开说明
 
-1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.5-macOS-arm64.dmg`。
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.5.1-macOS-arm64.dmg`。
 2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次打开说明**：免费分发版未经付费 Apple 公证，首次打开若出现“Apple 无法验证”或“已损坏”提示，按以下任一方式放行一次即可永久正常使用：
    - **方法 A（推荐，终端一行命令）**：
