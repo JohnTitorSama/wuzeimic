@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.5.1-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.6-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
   </a>
   <a href="https://johntitorsama.github.io/wuzeimic/">
     <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
@@ -24,7 +24,8 @@
 
 ### 核心特性
 
-- **四合一全能曲库**：
+- **四合一全能曲库（支持 16:9 封面图片选 MV 模式）**：
+  - **点歌台列表 / 封面网格双视图**：一键切换 16:9 MV 封面卡片网格，封面直观展示播放量、时长、来源与已缓存徽章，点图即唱；内置定时过期自动清理与 80 MB LRU 容量上限的轻量缩略图缓存；
   - **B站 KTV 高速直连**：内置双流并行下载与原生无损 MP4 封装，几秒缓存开唱；
   - **YouTube 高清 MV 缓存**：支持高清画面无损封装与自动重试；
   - **复制链接直接加载**：直接粘贴 B站链接、`b23.tv` 分享短链、BV 号、YouTube / `youtu.be` / Shorts 或整段分享文案即可解析开唱；
@@ -53,7 +54,12 @@
 
 ### 更新日志
 
-- **v3.5.1**（最新 · BUG FIX）：
+- **v3.6**（最新）：
+  - **点歌台新增「封面图片模式」（16:9 MV 大图挑歌）**：右上角一键切换「列表 / 封面网格」双视图（自动记忆偏好），卡片封面展示播放量、时长、来源/KTV/已缓存徽章与一键收藏，点击封面直接开唱；列表模式同步升级 16:9 视频缩略图预览；
+  - **全渠道封面补全与防盗链适配**：全面补齐 B站搜索/链接、YouTube、实时热榜（网易云/Apple RSS）及 Subsonic/Navidrome/Jellyfin 自建音乐服封面，内置 B站/网易云 `Referer` 请求头稳定加载不裂图；
+  - **定时存储与自动清理封面缓存**：双层缓存（内存 + `~/Library/Caches/WuzeiMic/CoverCache/` 480px 压缩 JPEG），支持启动与每 6 小时定时过期清理及 80 MB LRU 容量上限；在「设置 → 常规」可实时查看占用、设置保留时长（1/3/7/30 天）或一键清理；
+  - **全量安全检查**：安装包严格不含任何云端 AI API Key，全部密钥由用户本机自行配置。
+- **v3.5.1**（BUG FIX）：
   - **修复窄窗口排版错位与右侧调音台遮挡**：播控条与曲库筛选栏引入 `ViewThatFits` 自适应响应式布局并锁定窗口最小尺寸，窄窗下视频舞台、播控台与曲库列表严格对齐，标签不再竖排折行，右侧调音台完整显示无裁切；
   - **修复系统绿钮全屏顶部棕色空条**：移除空 `NSToolbar`，系统全屏时彻底消除顶部棕色空带并自动收齐顶栏边距；
   - **声卡控制面板通用自适应**：清除硬编码的 Audient iD14 文案，默认提供 macOS 通用「音频 MIDI 设置」，并按实际连接的硬件动态识别显示对应品牌控制面板。
@@ -75,7 +81,7 @@
 
 ### 安装与首次打开说明
 
-1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.5.1-macOS-arm64.dmg`。
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.6-macOS-arm64.dmg`。
 2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次打开说明**：免费分发版未经付费 Apple 公证，首次打开若出现“Apple 无法验证”或“已损坏”提示，按以下任一方式放行一次即可永久正常使用：
    - **方法 A（推荐，终端一行命令）**：
