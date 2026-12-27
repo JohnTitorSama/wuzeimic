@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.4-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.5-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
   </a>
   <a href="https://johntitorsama.github.io/wuzeimic/">
     <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
@@ -47,13 +47,17 @@
   - 采用 FFT 加速 MPM（McLeod Pitch Method）基频引擎与**音响外放串音自适应门限**，AI 分离出原唱轨后自动开启 60fps 逐段点亮音高横条、入拍 `PERFECT/GREAT/GOOD` 提示与实时高低半音纠偏；
   - 曲末执行全局偏移校正 + **Sakoe-Chiba DTW 对齐**，输出 **音准 / 节奏 / 稳定度 / 长音 / 颤音 / 表现力** 六维 DAM 专业评分与 **`SSS ~ D`** 评级；
   - 一键 **「录音 ●」** 将带混响的多麦人声与当前升降调/导唱伴奏实时混录为高质量立体声 **`.m4a`** 作品，支持试听、导出与自动录制。
-- **沉浸式真全屏演唱 + 手机扫码点歌 + 自定义壁纸自动配色**：全屏模式 100% 铺满视频画面，鼠标移动时平滑浮现毛玻璃工具栏、静止自动隐藏；支持局域网手机扫码点歌与自定义壁纸自动提取主题配色。
+- **沉浸式 Apple 风格原生界面 + 真全屏演唱 + 手机扫码点歌**：采用 macOS 一体化无割裂顶栏、毛玻璃播控台、分页式原生「设置」窗口与完整顶部菜单栏快捷键；全屏模式 100% 铺满视频画面，鼠标移动浮现 Liquid Glass 悬浮工具栏、静止自动隐藏；支持局域网手机扫码点歌与自定义壁纸自动提取主题配色。
 
 ---
 
 ### 更新日志
 
-- **v3.4**（最新）：
+- **v3.5**（最新）：
+  - **Apple HIG 全界面深度视觉重构**：按 macOS Human Interface Guidelines 全面打磨全套界面——采用 Apple Music 同款一体化无割裂顶栏（红黄绿窗口按钮融入 52pt 顶栏）、原生 macOS 菜单栏快捷键（`演唱` / `视图` / `⌘,` 设置）、毛玻璃一体化播控控制台与克制分段胶囊、右侧磨砂 KTV 调音台检视器、曲库/点歌台悬停行高亮、以及 4 页式 macOS 原生「设置」窗口（常规 / AI 引擎 / 本地加速 / 全库批处理）；
+  - **外语与粤语歌曲精准校词升级**：新增 AI 还原外语官方原名与歌手（解决中文搬运标题如“加州旅馆”搜不到原版英文词的问题）、Whisper 听写自动语种识别（`lang="auto"`）、英文词边界安全断行（绝不在单词中间截断）与 Vision 硬字幕中文优先保护；
+  - **全量安全检查**：安装包严格不含任何云端 AI API Key，全部密钥均由用户本机自行配置。
+- **v3.4**：
   - **原唱音质彻底还原**：升级三轨同时钟播放架构，切「原唱」直接播原视频无损原声（零 AI 剥离失真），「轻导唱 / 原唱占比」按真实伴奏音量等比缩放；
   - **三方融合超高精度歌词校准**：融合 **Apple Metal GPU（`mlx-whisper large-v3-turbo`）+ macOS 原生 Apple Vision 视频硬字幕 OCR + 多源歌词（网易云 / 酷狗 / LRCLIB + B站/YouTube CC）**，自动保留 MV 片头/间奏/片尾全部说话对白、三层过滤静音幻觉，分段锚定逐字锁帧彻底根除长间奏拉伸；
   - **多模型 AI / AI Pro 与自定义接口**：新增统一「设置」面板，支持纯本地免 API 校准，也支持自配 **Gemini / DeepSeek / Kimi / 千问 / 自定义 OpenAI 兼容（含本机 Ollama、OpenRouter、硅基流动）**，可自定义 AI Pro 参与模型与仲裁模型，支持**一键全曲库 AI 双轨 + 批量校准**（带防误触确认与随时取消）；
@@ -67,7 +71,7 @@
 
 ### 安装与首次打开说明
 
-1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.4-macOS-arm64.dmg`。
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.5-macOS-arm64.dmg`。
 2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次打开说明**：免费分发版未经付费 Apple 公证，首次打开若出现“Apple 无法验证”或“已损坏”提示，按以下任一方式放行一次即可永久正常使用：
    - **方法 A（推荐，终端一行命令）**：
