@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.9-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.9.1-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
   </a>
   <a href="https://johntitorsama.github.io/wuzeimic/">
     <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
@@ -58,7 +58,9 @@
 
 ### 更新日志
 
-- **v3.9**（最新）：
+- **v3.9.1**（最新）：
+  - **无限流自动更新源升级（BUG FIX）**：修复未登录共享出口 IP 访问 `api.github.com` 触发 `HTTP 403` 限流的问题，升级为三层无限流检测（GitHub `releases.atom` → GitHub Pages CDN `latest.json` → REST API 兜底），全网络环境下均可稳定弹出 Release 简介并校验 SHA-256 一键升级。
+- **v3.9**：
   - **远端 Linux GPU 算力服务器模式**：新增「设置 → 远端服务器」，把 AI 伴奏分离与 Whisper 歌词听写/对齐卸载到局域网 Linux 服务器执行，Mac 保持零卡顿；支持先体检后多盘弹窗选盘、自动识别显卡算力、免代理国内源 + Mac 局域网模型代传、`X-WuzeiMic-Token` 鉴权与 `systemd --user` 异常重启，离线自动回退本机；
   - **GitHub 自动检查更新 & 一键安装**：设置与菜单栏新增「检查更新…」，支持启动及定期弹窗提醒（附完整 GitHub Release 更新简介，可一键关闭定期检查），自动拉取最新 `.dmg` 校验 SHA-256 与签名并原地升级重启；
   - **商用级 VSync 流畅度、时间轴锁死与交互打磨**：剥离 22 Hz 麦克风表头独立刷新、锁定原生 VSync（60/120Hz）与异步光栅化 `Canvas` 根治动画卡顿；声学 F0 有声岛裁掉静音幽灵长条 + 歌词 SHA-256 指纹自动重对齐；播控栏 `⭐ 评分` 改为播放中零闪动独立弹窗，设置入口精准直达并高亮目标卡片；优化 KTV 评级分档（`70+ B / 80+ A / 86+ S / 92+ SS / 96+ SSS`）。
@@ -101,7 +103,7 @@
 
 ### 安装与首次打开说明
 
-1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.9-macOS-arm64.dmg`。
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.9.1-macOS-arm64.dmg`。
 2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次打开说明**：免费分发版未经付费 Apple 公证，首次打开若出现“Apple 无法验证”或“已损坏”提示，按以下任一方式放行一次即可永久正常使用：
    - **方法 A（推荐，终端一行命令）**：
