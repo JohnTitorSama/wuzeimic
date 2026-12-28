@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.8-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.9-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
   </a>
   <a href="https://johntitorsama.github.io/wuzeimic/">
     <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
@@ -49,13 +49,20 @@
   - 采用原生 MIT **`SwiftF0`（ONNX）+ `SuperFlux` 起音检测 + 60fps 锁相平滑时钟 + 顶部一体化主题配色评分横幅**，实时圆点与贝塞尔音高丝带随时紧跟真实麦克风音高（含间奏），底层叠加原唱参考 F0 曲线，并支持 **轻松 KTV / 标准 / 专业严格** 三档难度；
   - 内置 **一键扫频自动测延迟（`LatencyProbe`）** 与 **实时音响参考波形回声消除（`SpeakerEchoCanceller`）**，未唱绝不误触发；支持前奏/长间奏 **3-2-1 倒计时点阵**、开场歌名卡与原唱欣赏防误评；
   - 支持 **手动「字音高对齐」**（声学优先映射 + 动态偏移，将原唱音高条与逐字歌词精准绑定并永久保存），曲末执行 **Sakoe-Chiba DTW 六维 DAM 专业评分**（`SSS ~ D`）并支持一键 **「录音 ●」** 混录保存 `.m4a` 作品。
+- **远端 Linux GPU 算力服务器卸载 + GitHub 自动更新**：
+  - 新增「设置 → 远端服务器」，支持将 AI 伴奏分离与 Whisper 字幕听写/逐字对齐一键推到局域网 Linux GPU 服务器（支持先体检后选盘一键部署、自动识别显卡算力、免代理国内源装依赖 + Mac 局域网模型直传、Token 鉴权与异常自动拉起），服务器离线时无缝回退本机；
+  - 内置 GitHub Releases 定期检查更新弹窗（展示完整 Release 更新简介、支持关闭定期检查）与一键校验签名原地升级重启。
 - **沉浸式 Apple 风格原生界面 + 真全屏演唱 + 手机扫码点歌**：采用 macOS 一体化无割裂顶栏、毛玻璃播控台、分页式原生「设置」窗口与完整顶部菜单栏快捷键；全屏模式 100% 铺满视频画面，鼠标移动浮现 Liquid Glass 悬浮工具栏、静止自动隐藏；支持局域网手机扫码点歌与自定义壁纸自动提取主题配色。
 
 ---
 
 ### 更新日志
 
-- **v3.8**（最新）：
+- **v3.9**（最新）：
+  - **远端 Linux GPU 算力服务器模式**：新增「设置 → 远端服务器」，把 AI 伴奏分离与 Whisper 歌词听写/对齐卸载到局域网 Linux 服务器执行，Mac 保持零卡顿；支持先体检后多盘弹窗选盘、自动识别显卡算力、免代理国内源 + Mac 局域网模型代传、`X-WuzeiMic-Token` 鉴权与 `systemd --user` 异常重启，离线自动回退本机；
+  - **GitHub 自动检查更新 & 一键安装**：设置与菜单栏新增「检查更新…」，支持启动及定期弹窗提醒（附完整 GitHub Release 更新简介，可一键关闭定期检查），自动拉取最新 `.dmg` 校验 SHA-256 与签名并原地升级重启；
+  - **商用级 VSync 流畅度、时间轴锁死与交互打磨**：剥离 22 Hz 麦克风表头独立刷新、锁定原生 VSync（60/120Hz）与异步光栅化 `Canvas` 根治动画卡顿；声学 F0 有声岛裁掉静音幽灵长条 + 歌词 SHA-256 指纹自动重对齐；播控栏 `⭐ 评分` 改为播放中零闪动独立弹窗，设置入口精准直达并高亮目标卡片；优化 KTV 评级分档（`70+ B / 80+ A / 86+ S / 92+ SS / 96+ SSS`）。
+- **v3.8**：
   - **商用级 `SwiftF0`（ONNX）音高内核 + `SuperFlux` 起音检测**：原生集成 MIT ONNX Runtime 与 `SwiftF0`（132 KB）模型，离线参考音高提取与实时麦收音大幅提准；彻底修复实时圆点不跟麦与间奏卡死黄圈，新增顶部一体化固定高度主题评分横幅、参考 F0 曲线、声学优先字音对齐与 **轻松 KTV / 标准 / 专业严格** 三档难度；
   - **一键扫频测延迟 + 录音棚保共振峰升降调 + 4 档厅堂混响**：新增 `LatencyProbe` 扫频自动测「扬声器→麦克风」往返延迟；集成 MIT `Signalsmith Stretch` 保共振峰升降调与 `CloudSeed` 厅堂混响（**干声 / KTV / Live / 录音棚**四档预设）；新增前奏/间奏 **3-2-1 倒计时点阵**、开场歌名卡与 100% 原唱欣赏自动防误评；
   - **每日真实 KTV 榜单 + 个人音域自动调音**：接入 MIT `ktv-charts`（钱柜国语/粤语、好乐迪热歌、日本 DAM、JOYSOUND、KKBOX 华语）6 大榜单，支持个人舒适音域设置、点歌自动标注推荐 Key 与一键按音域自动调音；
@@ -94,7 +101,7 @@
 
 ### 安装与首次打开说明
 
-1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.8-macOS-arm64.dmg`。
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.9-macOS-arm64.dmg`。
 2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次打开说明**：免费分发版未经付费 Apple 公证，首次打开若出现“Apple 无法验证”或“已损坏”提示，按以下任一方式放行一次即可永久正常使用：
    - **方法 A（推荐，终端一行命令）**：
