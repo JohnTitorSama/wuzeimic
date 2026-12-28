@@ -1,0 +1,15 @@
+{
+  "tag_name": "v3.9",
+  "name": "乌贼麦 v3.9 — 远端 Linux GPU 算力服务器、商用级流畅评分 & GitHub 自动更新",
+  "body": "## 乌贼麦 v3.9 — 远端 Linux GPU 算力服务器、商用级丝滑评分动画 & GitHub 一键自动更新\n\n本版本全面升级远端算力卸载、应用内自动更新体系，并对 KTV 评分动画流畅度、字音时间轴同步与播控交互进行了商用级深度打磨。\n\n### ✨ 核心更新亮点\n\n#### 1. 远端 Linux 算力服务器模式（Mac 彻底告别卡顿）\n- **新增「设置 → 远端服务器」**：支持把耗资源的 **AI 伴奏分离**与 **Whisper 字幕听写 / 逐字对齐**一键卸载到局域网 Linux 服务器（NVIDIA GPU / 多核 CPU）执行，Mac 本机保持零卡顿，服务器离线时无缝自动回退本机。\n- **先体检后配置 + 多磁盘弹窗选盘**：填写 IP、账号、密码后先执行硬件、GPU 架构（自动识别 Pascal `sm_61` 锁定兼容 PyTorch 2.5.1）、内外网连通性与磁盘空间体检；检测到缺项时弹窗列出服务器全部真实可写盘（支持 `ext4` / `NTFS` / `SMB` 网络盘智能分流），免代理自动走国内高速源装依赖，海外模型自动通过 Mac 本地缓存/代下经局域网直传服务器。\n- **商用级守护进程 v1.1.0**：支持免 `sudo` `systemd --user` 异常自动拉起与开机自启、局域网 `X-WuzeiMic-Token` 鉴权、孤儿任务定时清理与取消同步。\n\n#### 2. GitHub 自动检查更新 & 一键下载安装\n- **设置新增「软件更新」卡片 + 菜单栏「检查更新…」**：支持一键从 GitHub Releases 拉取最新 `.dmg` 安装包，自动校验 SHA-256 与应用签名并原地替换重启；\n- **定期检查提醒弹窗**：启动及定期后台静默检测新版本，发现更新时弹出包含完整 GitHub Release 简介的提醒窗，支持「立即下载并安装」「跳过此版本」「稍后提醒」，并可在设置里随时关闭定期自动检查。\n\n#### 3. 商用级评分流畅度、时间轴锁死与交互打磨\n- **彻底解决动画微卡顿**：将 22 Hz 麦克风高频电平表剥离进独立 `VoiceMeters` 叶子观察者、播放器进度推送降至 4 Hz，演唱时根窗口 SwiftUI 重建次数降至近乎 0；评分与歌词 `TimelineView` 锁定原生 `CVDisplayLink` VSync（60/120Hz ProMotion），轨道升级异步光栅化 `Canvas` 与 $O(\\log N)$ 二分可见音条裁剪。\n- **字音高与字幕毫秒级锁死**：`buildWordAlignedBars` 严格按真实 `SwiftF0` 有声岛裁掉首尾静音吸附的幽灵长条；`SavedPitch` 新增歌词 SHA-256 指纹校验，重新校准或改字后毫秒级自动同步；Whisper 对齐脚本新增 16 kHz 人声 RMS 首尾裁切。\n- **更直观的 KTV 评级与零闪动评分面板**：评级调整为 `96+ SSS / 92+ SS / 86+ S / 80+ A / 70+ B / 60+ C / <60 D`；播控栏 `⭐ 评分` 升级为独立零闪动悬浮弹窗（播放中随时可切难度），点击「评分延迟、防漏音门限与音域设置…」直达对应设置页并滚动高亮目标卡片；修复端口输入框千位逗号问题。\n\n---\n\n### 📦 安装与校验\n- **文件**：`WuzeiMic-3.9-macOS-arm64.dmg`（约 20 MB，仅支持 Apple Silicon M1–M4，macOS 13.0+）\n- **SHA-256**：`446b37c86d43fb46583e67bc12cd4ec3e3f6d15cd178af73b4ecc13c89efb848`\n- **安全与隐私审计**：源码、二进制与 DMG 严格不含任何云端 AI API Key、个人用户名、服务器 IP/密码或代理订阅链接。\n- **首次打开放行**：若 macOS 提示“无法验证开发者”，请在终端运行一次 `xattr -cr /Applications/乌贼麦.app` 或在「系统设置 → 隐私与安全性」点击「仍要打开」。\n",
+  "html_url": "https://github.com/JohnTitorSama/wuzeimic/releases/tag/v3.9",
+  "published_at": "2026-12-28T05:15:00Z",
+  "draft": false,
+  "assets": [
+    {
+      "name": "WuzeiMic-3.9-macOS-arm64.dmg",
+      "browser_download_url": "https://github.com/JohnTitorSama/wuzeimic/releases/download/v3.9/WuzeiMic-3.9-macOS-arm64.dmg",
+      "size": 21079690
+    }
+  ]
+}
