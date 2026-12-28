@@ -1,15 +1,15 @@
 {
   "tag_name": "v3.9.1",
   "name": "乌贼麦 v3.9.1 — 无限流 GitHub 自动更新源升级（BUG FIX）",
-  "body": "## 乌贼麦 v3.9.1 — 无限流 GitHub 自动更新源升级（BUG FIX）\n\n### ✨ 更新内容\n- **彻底解决检查更新偶发 `HTTP 403` 限流问题**：将更新源升级为三层高可用无限流架构——优先直连 GitHub 官方无限流 `releases.atom` 订阅源，次选 GitHub Pages CDN `latest.json`，最后兜底 `api.github.com`，共享出口/代理环境下也可毫秒级稳定检查更新、展示完整 Release 简介并自动校验 SHA-256 与签名一键安装升级。\n- **继承 v3.9 全部商用级特性**：远端 Linux GPU 算力服务器（先体检后选盘、免代理部署与离线自动回退）、原生 VSync 丝滑评分动画、声学 F0 有声岛字音对齐、零闪动评分面板与设置页精准直达。\n\n---\n\n### 📦 安装与校验\n- **文件**：`WuzeiMic-3.9.1-macOS-arm64.dmg`（约 20 MB，仅支持 Apple Silicon M1–M4，macOS 13.0+）\n- **SHA-256**：`56a218886231d08f2d56a6b876400fbf64d91098feba09cbdc73500a710c68c7`\n- **安全与隐私审计**：源码、二进制与 DMG 严格不含任何 API Key、个人用户名、服务器 IP/密码或代理订阅链接。\n- **首次打开放行**：若 macOS 提示“无法验证开发者”，请在终端运行一次 `xattr -cr /Applications/乌贼麦.app` 或在「系统设置 → 隐私与安全性」点击「仍要打开」。\n",
+  "body": "## 乌贼麦 v3.9.1 — 无限流 GitHub 自动更新源升级（BUG FIX）\n\n### ✨ 更新内容\n- **彻底解决检查更新偶发 `HTTP 403` 限流问题**：将更新源升级为三层高可用无限流架构——优先直连 GitHub 官方无限流 `releases.atom` 订阅源，次选 GitHub Pages CDN `latest.json`，最后兜底 `api.github.com`，共享出口/代理环境下也可毫秒级稳定检查更新、展示完整 Release 简介并自动校验 SHA-256 与签名一键安装升级。\n- **独立原生更新窗口（解决在设置里点升级无响应）**：将更新弹窗升级为独立置顶 `NSWindow`（`UpdateWindowController`），彻底消除 macOS SwiftUI 双重 `.sheet` 冲突，无论开着设置、全屏还是悬浮栏点击「升级」都能立即弹出完整更新说明并实时显示下载进度条与原地安装重启。\n- **继承 v3.9 全部商用级特性**：远端 Linux GPU 算力服务器（先体检后选盘、免代理部署与离线自动回退）、原生 VSync 丝滑评分动画、声学 F0 有声岛字音对齐、零闪动评分面板与设置页精准直达。\n\n---\n\n### 📦 安装与校验\n- **文件**：`WuzeiMic-3.9.1-macOS-arm64.dmg`（约 20 MB，仅支持 Apple Silicon M1–M4，macOS 13.0+）\n- **SHA-256**：`11f86dbe5993e39268e795040563fa24c6664a48c5ba53ada9884e05677826b3`\n- **安全与隐私审计**：源码、二进制与 DMG 严格不含任何 API Key、个人用户名、服务器 IP/密码或代理订阅链接。\n- **首次打开放行**：若 macOS 提示“无法验证开发者”，请在终端运行一次 `xattr -cr /Applications/乌贼麦.app` 或在「系统设置 → 隐私与安全性」点击「仍要打开」。\n",
   "html_url": "https://github.com/JohnTitorSama/wuzeimic/releases/tag/v3.9.1",
-  "published_at": "2026-12-28T05:19:00Z",
+  "published_at": "2026-12-28T05:52:00Z",
   "draft": false,
   "assets": [
     {
       "name": "WuzeiMic-3.9.1-macOS-arm64.dmg",
       "browser_download_url": "https://github.com/JohnTitorSama/wuzeimic/releases/download/v3.9.1/WuzeiMic-3.9.1-macOS-arm64.dmg",
-      "size": 21080282
+      "size": 21072276
     }
   ]
 }
