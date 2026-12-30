@@ -1,15 +1,15 @@
 {
-  "tag_name": "v3.9.1",
-  "name": "乌贼麦 v3.9.1 — 无限流 GitHub 自动更新源升级（BUG FIX）",
-  "body": "## 乌贼麦 v3.9.1 — 无限流 GitHub 自动更新源升级（BUG FIX）\n\n### ✨ 更新内容\n- **彻底解决检查更新偶发 `HTTP 403` 限流问题**：将更新源升级为三层高可用无限流架构——优先直连 GitHub 官方无限流 `releases.atom` 订阅源，次选 GitHub Pages CDN `latest.json`，最后兜底 `api.github.com`，共享出口/代理环境下也可毫秒级稳定检查更新、展示完整 Release 简介并自动校验 SHA-256 与签名一键安装升级。\n- **独立原生更新窗口（解决在设置里点升级无响应）**：将更新弹窗升级为独立置顶 `NSWindow`（`UpdateWindowController`），彻底消除 macOS SwiftUI 双重 `.sheet` 冲突，无论开着设置、全屏还是悬浮栏点击「升级」都能立即弹出完整更新说明并实时显示下载进度条与原地安装重启。\n- **继承 v3.9 全部商用级特性**：远端 Linux GPU 算力服务器（先体检后选盘、免代理部署与离线自动回退）、原生 VSync 丝滑评分动画、声学 F0 有声岛字音对齐、零闪动评分面板与设置页精准直达。\n\n---\n\n### 📦 安装与校验\n- **文件**：`WuzeiMic-3.9.1-macOS-arm64.dmg`（约 20 MB，仅支持 Apple Silicon M1–M4，macOS 13.0+）\n- **SHA-256**：`11f86dbe5993e39268e795040563fa24c6664a48c5ba53ada9884e05677826b3`\n- **安全与隐私审计**：源码、二进制与 DMG 严格不含任何 API Key、个人用户名、服务器 IP/密码或代理订阅链接。\n- **首次打开放行**：若 macOS 提示“无法验证开发者”，请在终端运行一次 `xattr -cr /Applications/乌贼麦.app` 或在「系统设置 → 隐私与安全性」点击「仍要打开」。\n",
-  "html_url": "https://github.com/JohnTitorSama/wuzeimic/releases/tag/v3.9.1",
-  "published_at": "2026-12-28T05:52:00Z",
+  "tag_name": "v4.0",
+  "name": "乌贼麦 v4.0 — NLE 多轨字幕精修工作台、智能重命名与双模型精修",
+  "body": "## 乌贼麦 v4.0 — NLE 多轨字幕精修工作台、智能重命名、双模型听音精修与版本快照\n\n### ✨ 核心亮点\n- **Premiere / 剪映级底部内嵌「字幕精修工作台」（⌘E）**：\n  - 点击「手动编辑」默认直接内嵌在主界面底部（原曲库区），边看上方 MV 与实时卡拉 OK 字幕边精修；上下分隔条采用静止父坐标系平滑拖拽零抖动，同时保留右上角「独立窗」支持双屏。\n  - **Premiere 风格「左文右轨」多轨时间轴**：20 Hz 高精度独立人声干声波形轨 + 字幕素材条轨 + 底部 PR 风格平移与双圆点缩放导航条（支持最高 320 px/s 逐字级精调与全曲全览、鼠标滚轮左右平移、`⌥`/`⌘`+滚轮与双指捏合围绕光标缩放）。\n  - **专业剪辑操作与逐字轴保留**：拖中间平移、拖左右边缘调时、0.08s 磁吸防重叠（按住 `⌥` 自由拖）、空处框选多句批量平移、红线播放头悬浮 ✂️ 按钮（`⌘B`）按逐字边界一刀两断、漏词人声空窗标黄一键 `+ 补词`；播放中手动拖动/滚轮平移自动暂停跟随不再拉回红线。\n  - **严格只读锁定 & 显眼撤销/重做**：行级锁定（`🔒`）彻底禁止人工误改与 AI 覆盖，解锁后方可编辑；顶栏常驻带步数的「↩ 撤销 / ↪ 重做」（`⌘Z` / `⌘⇧Z`），全部拖拽/裁切/锁/改字原子可逆。\n  - **横向压缩连续审核栏 & 弹窗防挤压**：审核面板单行并行排布大幅节省垂直空间；字幕候选弹窗外层支持流畅滚动，不再压扁候选列表。\n- **全新「智能重命名」（Phase 1 安全曲库整理）**：\n  - 曲库工具栏新增魔棒入口 + 单曲菜单「重命名…」，支持**手动编辑 / 批量规则（正则、删除词、前后缀、自动编号、简繁转换保日文）/ AI 一键整理**三种模式。\n  - 支持复用已配置在线 AI（Gemini / DeepSeek / Kimi / 千问 / 自定义）、远端算力服务器本地 Qwen2.5-Omni（`v1.3.3 /v1/text_chat` 完全离线），或自建 Ollama / LM Studio / vLLM（内置连接测试）。\n  - 内置 5 套命名预设（音乐 MV / KTV 伴奏 / 动漫外语 / 通用清洗 / 自定义模板），支持双行结构化与单行模板、空括号自动省略、重名自动编号/跳过/确认；仅修改显示名称，原始标题永久留档，支持历史记录一键撤销与一键恢复原名，零缓存风险。\n- **服务器双模型切片精修与 Logic Pro 风格版本管理**：\n  - 新增 DP 逐字差异对齐、五态裁决（含人工锁防覆盖、不自动静默删行）、远端 FireRedVAD + FireRedASR2-AED + Qwen3-ASR + Qwen2.5-Omni 多模型协同与独立版本快照（V1 / V2 / V3 自动保存、音频指纹防同名覆盖、试听对比、一键回滚）。\n- **趣味小彩蛋**：\n  - 右侧「KTV 人声调音台」底部空白处藏有一处互动彩蛋（鼠标滑过可见提示，连点 6 下解锁/收起）。\n\n---\n\n### 📦 安装与校验\n- **文件**：`WuzeiMic-4.0-macOS-arm64.dmg`（约 27 MB，支持 Apple Silicon M1–M4，macOS 13.0+）\n- **SHA-256**：`8ad59e0e50efca5b95108427b9b557a7a70c580802553f400b7458aa8ba216a7`\n- **安全与隐私审计**：源码、资源与编译二进制均通过深度扫描，严格不含任何 API Key、个人用户名、服务器 IP/密码、LAN Token 或代理订阅链接。\n- **首次打开放行**：若 macOS 提示“无法验证开发者”，请在终端运行一次 `xattr -cr /Applications/乌贼麦.app` 或在「系统设置 → 隐私与安全性」点击「仍要打开」。\n",
+  "html_url": "https://github.com/JohnTitorSama/wuzeimic/releases/tag/v4.0",
+  "published_at": "2026-12-30T07:11:47Z",
   "draft": false,
   "assets": [
     {
-      "name": "WuzeiMic-3.9.1-macOS-arm64.dmg",
-      "browser_download_url": "https://github.com/JohnTitorSama/wuzeimic/releases/download/v3.9.1/WuzeiMic-3.9.1-macOS-arm64.dmg",
-      "size": 21072276
+      "name": "WuzeiMic-4.0-macOS-arm64.dmg",
+      "browser_download_url": "https://github.com/JohnTitorSama/wuzeimic/releases/download/v4.0/WuzeiMic-4.0-macOS-arm64.dmg",
+      "size": 28199517
     }
   ]
 }
