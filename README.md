@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/JohnTitorSama/wuzeimic/releases/latest">
-    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v3.9.1-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
+    <img src="https://img.shields.io/badge/免费下载_macOS_.dmg-v4.0-45f256?style=for-the-badge&logo=apple&logoColor=0c1020" alt="Download DMG" />
   </a>
   <a href="https://johntitorsama.github.io/wuzeimic/">
     <img src="https://img.shields.io/badge/产品介绍页-官网预览-ff2480?style=for-the-badge" alt="Landing Page" />
@@ -20,34 +20,34 @@
 
 ---
 
-**乌贼麦（WuzeiMic）** 是一款专为 Apple Silicon（M1–M4）Mac 打造的原生 SwiftUI + CoreAudio C/C++ 家庭 KTV 软件，一站式解决「**找伴奏难、声卡耳返延迟高、不能多麦合唱、AI 分离校词卡顿、歌词不同步**」五大痛点。
+**乌贼麦（WuzeiMic）** 是一款专为 Apple Silicon（M1–M4）Mac 打造的原生 SwiftUI + CoreAudio C/C++ 家庭 KTV 软件，一站式解决「**找伴奏难、声卡耳返延迟高、不能多麦合唱、AI 分离校词卡顿、歌词精修繁琐、曲库标题杂乱**」六大痛点。
 
 ### 核心能力一览
 
 | 模块 | 核心特性 |
 | :--- | :--- |
+| **NLE 多轨字幕精修工作台** | 点击「手动编辑 / `⌘E`」直接**内嵌在主界面底部**（边看上方 MV 边精修，可平滑拖分隔条，支持一键弹出双屏独立窗）；Premiere 风格 **「左文右轨」20 Hz 干声波形 + 字幕素材条 + 底部 PR 平移缩放导航条（最高 320 px/s）**，支持拖中间平移、拉边缘调时、框选多句批量平移、红线 **✂️ 按逐字边界裁切（`⌘B`）**、严格只读锁定（`🔒`）、Logic Pro 风格 V1/V2/V3 版本快照与 `⌘Z` 原子撤销 |
+| **智能重命名（AI 一键整理）** | 曲库一键支持 **手动 / 批量规则（正则、删除词、自动编号、简繁保日文）/ AI 一键整理**；可复用在线 AI（Gemini/DeepSeek/Kimi/千问）、远端服务器本地 Qwen2.5-Omni（完全离线）或 Ollama/vLLM；内置 5 套 KTV/MV/动漫命名预设、双行结构化/单行模板、永久原名备份与历史一键撤销，零缓存风险 |
 | **多麦跨声卡调音台** | 纯 C/C++ CoreAudio 低延迟混音，支持 **最多 4 支麦同时合唱**（同声卡多通道或跨声卡如 iD14 → DX5 II），每麦独立增益/静音/电平表，内置 **干声 / KTV / Live / 录音棚** 四档 `CloudSeed` 厅堂混响 |
 | **商用级 KTV 音准评分** | 原生内嵌 MIT **`SwiftF0`（ONNX）** 神经网络音高内核 + `SuperFlux` 起音检测 + **实时音响回声消除** + 一键扫频自动测延迟（`LatencyProbe`）；原生 60/120Hz VSync 异步渲染，支持 **轻松 KTV / 标准 / 专业严格** 三档难度、声学 F0 字音对齐与曲末六维 DAM 评分 + `.m4a` 混录作品 |
-| **远端 GPU 算力卸载 & 免 Python 分离** | 新增 **远端 Linux 算力服务器模式**（先体检后多盘选盘、免代理国内源 + Mac 局域网模型代传、Token 鉴权与离线回退本机），Mac 零卡顿；本机同时支持 **原生免 Python UVR MDX-Net (CoreML)** 与 Demucs，三轨同时钟切「原唱」直出原片无损原声，搭配 `Signalsmith` 保共振峰 `-6 ~ +6` 实时升降调 |
-| **全能曲库 & 6 大真实 KTV 榜** | 接入 **钱柜国语 / 钱柜粤语 / 好乐迪 / 日本 DAM / JOYSOUND / KKBOX 华语** 每日热榜（带歌曲音域与个人舒适音域一键调音）；支持 **16:9 封面挑 MV**、B站高速直连、YouTube 无损封装、粘贴短链直载、**NAS 存储与一键迁移**、Navidrome/Subsonic/Jellyfin 音乐服、手机扫码点歌与自带浏览器置顶悬浮栏 |
-| **三方融合精准校词 & 波形编辑器** | 融合 **Apple Metal GPU (`mlx-whisper`) + macOS 原生 Vision 视频硬字幕 OCR + 多源网词/CC**，保留 MV 对白、支持纯本地免 API 或自配 Gemini / DeepSeek / Kimi / 千问 / Ollama（安装包零密钥）、外语双语罗马音、双击原地改字与 `⌘Z` 撤销波形编辑器 |
-| **原生苹果质感 & 自动更新** | Apple HIG 一体化顶栏、真全屏演唱（3-2-1 倒计时点阵 + 开场歌名卡 + 鼠标悬停浮现控制条）、自定义壁纸自动取色；内置 **GitHub 自动检查更新**（支持关闭定期提醒与一键校验签名原地升级重启） |
+| **远端双模型 GPU 算力卸载 & 本地分离** | **远端 Linux GPU 算力服务器模式**（先体检后多盘选盘、免代理国内源 + Mac 局域网模型代传、Token 鉴权与离线回退本机），支持 Demucs + Whisper + FireRedVAD + FireRedASR2 + Qwen3-ASR + Qwen2.5-Omni 多模型协同切片精修；本机同时支持 **原生免 Python UVR MDX-Net (CoreML)**，三轨同时钟切「原唱」直出原片无损原声，搭配 `Signalsmith` 保共振峰 `-6 ~ +6` 实时升降调 |
+| **全能曲库 & 6 大真实 KTV 榜** | 接入 **钱柜国语 / 钱柜粤语 / 好乐迪 / 日本 DAM / JOYSOUND / KKBOX 华语** 每日热榜（带歌曲音域与个人舒适音域一键调音）；支持 **16:9 封面挑 MV**、B站高速直连、YouTube 无损封装、粘贴短链直载、**NAS 存储与一键迁移**、Navidrome/Subsonic/Jellyfin 音乐服、手机扫码点歌与三层无限流 **GitHub 一键自动更新** |
 
 ---
 
 ### 更新日志
 
-- **v3.9.1**（最新）：
-  - **无限流自动更新源升级（BUG FIX）**：将更新源升级为三层无限流架构（GitHub `releases.atom` → GitHub Pages CDN `latest.json` → REST API 兜底），彻底解决共享出口 IP 偶发 `HTTP 403` 限流；
-  - **独立原生更新窗口**：使用独立置顶 `NSWindow`（`UpdateWindowController`）彻底消除 macOS SwiftUI 双重 `.sheet` 冲突，设置页内点击升级即可弹出完整更新说明并实时显示下载进度条。
+- **v4.0**（最新）：
+  - **Premiere / 剪映级底部内嵌「字幕精修工作台」（`⌘E`）**：默认在主界面底部原地展开，边看上方 MV 边精修（静止父坐标系零抖动分隔条 + 右上角「独立窗」支持双屏）；全新 **左文右轨** 布局与 **20 Hz 独立干声波形 + 字幕素材条 + PR 底部平移/双圆点缩放导航条（最高 320 px/s，滚轮平移、`⌥`/`⌘`+滚轮与双指捏合围绕光标缩放）**，支持拖块平移、拉边缘调时、框选批量平移、红线 **✂️ 按逐字边界一刀两断（`⌘B`）**、漏词黄区 `+ 补词`、播放中拖动自动暂停跟随；
+  - **严格只读锁定 & 显眼撤销重做 & 横向审核栏**：行级锁定（`🔒`）彻底禁止人工误改与 AI 覆盖；顶栏常驻带步数「↩ 撤销 / ↪ 重做」；连续审核栏改为单行横向并行排布，字幕候选弹窗外层支持流畅滚动不压扁；
+  - **全新「智能重命名」（AI 一键整理）**：支持手动 / 批量规则 / AI 一键整理，接入在线 AI、远端服务器本地 `Qwen2.5-Omni`（`v1.3.3 /v1/text_chat` 完全离线）与自定义 Ollama / LM Studio / vLLM；5 套 KTV/MV/动漫命名预设、永久保留原名、历史一键撤销，仅改显示名称零缓存风险；
+  - **服务器双模型切片精修 & Logic Pro 风格版本管理**：DP 逐字对比、五态裁决、FireRedVAD + FireRedASR2 + Qwen3-ASR + Qwen2.5-Omni 协同精修、V1/V2/V3 自动保存快照与音频指纹防覆盖；右侧调音台底部另藏一处 6 连击互动小彩蛋。
+- **v3.9.1**：
+  - **无限流自动更新源升级（BUG FIX）**：升级为三层无限流架构（`releases.atom` → GitHub Pages `latest.json` → REST API 兜底）并改用独立置顶更新窗口（`UpdateWindowController`），彻底消除双重 `.sheet` 冲突。
 - **v3.9**：
-  - **远端 Linux GPU 算力服务器模式**：新增「设置 → 远端服务器」，将 AI 伴奏分离与 Whisper 歌词听写/对齐卸载到局域网 Linux 服务器执行，支持先体检后多盘选盘、免代理国内源 + Mac 局域网模型代传、Token 鉴权、`systemd --user` 异常重启与离线自动回退本机；
-  - **GitHub 自动检查更新 & 一键安装**：设置与菜单栏新增「检查更新…」，支持启动及定期弹窗提醒（附完整 Release 简介，可随时关闭定期检查）与一键校验 SHA-256 / 签名原地升级重启；
-  - **商用级 VSync 流畅度、时间轴锁死与交互打磨**：剥离 22 Hz 麦克风表头独立刷新、锁定原生 VSync（60/120Hz）与异步光栅化 `Canvas` 根治动画卡顿；声学 F0 有声岛裁掉静音幽灵长条 + 歌词 SHA-256 指纹自动重对齐；播控栏 `⭐ 评分` 升级为零闪动独立弹窗，设置入口精准直达并高亮目标卡片；优化 KTV 评级分档（`70+ B / 80+ A / 86+ S / 92+ SS / 96+ SSS`）。
+  - **远端 Linux GPU 算力服务器模式**、**GitHub 自动检查更新 & 一键安装**、原生 VSync 60/120Hz 丝滑评分、声学 F0 有声岛字音对齐与零闪动评分弹窗。
 - **v3.8**：
-  - **商用级 `SwiftF0`（ONNX）+ `SuperFlux` 音高内核**：内置 MIT ONNX Runtime 与 `SwiftF0`（132 KB），修复实时圆点与间奏黄圈，新增顶部主题配色评分横幅、参考 F0 曲线与三档评分难度；
-  - **扫频测延迟 + 录音棚 DSP + 舞台仪式感**：新增 `LatencyProbe` 一键自动测延迟、MIT `Signalsmith Stretch` 保共振峰升降调与 `CloudSeed` 四档厅堂混响、3-2-1 倒计时点阵与开场歌名卡；
-  - **6 大每日 KTV 榜单 + 个人音域自动调音 + 原生免 Python MDX-Net 分离**。
+  - 商用级 `SwiftF0`（ONNX）+ `SuperFlux` 音高内核、扫频测延迟、`Signalsmith` 保共振峰升降调、`CloudSeed` 四档混响、6 大每日 KTV 榜与原生免 Python MDX-Net 分离。
 
 <details>
 <summary>查看历史版本更新日志（v3.0 ~ v3.7）</summary>
@@ -68,7 +68,7 @@
 
 ### 安装与首次打开
 
-1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-3.9.1-macOS-arm64.dmg`。
+1. 前往 [Releases 页面](https://github.com/JohnTitorSama/wuzeimic/releases/latest) 下载最新的 `WuzeiMic-4.0-macOS-arm64.dmg`。
 2. 双击 `.dmg`，将 **乌贼麦.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次打开放行**：免费分发版未经付费 Apple 公证，首次打开若提示“Apple 无法验证”或“已损坏”，放行一次即可永久正常使用（之后应用内自动更新会自动完成放行）：
    ```bash
